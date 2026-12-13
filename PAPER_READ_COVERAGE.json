@@ -1,0 +1,29 @@
+{
+  "pages": 39,
+  "layout_lines": 2342,
+  "ranges_read": [
+    [
+      1,
+      420
+    ],
+    [
+      421,
+      850
+    ],
+    [
+      851,
+      1320
+    ],
+    [
+      1321,
+      1810
+    ],
+    [
+      1811,
+      2342
+    ]
+  ],
+  "complete_to_eof": true,
+  "sha256": "34779209f0bfd69b8314ee274eb3be52ce94aa20f037ce1754cda1ee88a937e9",
+  "rendered_figures_inspection_pending": true
+}

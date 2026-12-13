@@ -1,0 +1,594 @@
+[
+  {
+    "id": 0,
+    "pattern": "isolated",
+    "c1": 0.05,
+    "c2": 0.2,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 0.25,
+        "cheap_prediction": 0.25,
+        "expensive_prediction": 0.25
+      },
+      {
+        "id": 1,
+        "arrival": 5,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      },
+      {
+        "id": 2,
+        "arrival": 10,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      },
+      {
+        "id": 3,
+        "arrival": 15,
+        "size": 3,
+        "cheap_prediction": 3,
+        "expensive_prediction": 3
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "pattern": "isolated",
+    "c1": 0.2,
+    "c2": 0.5,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 0.25,
+        "cheap_prediction": 0.25,
+        "expensive_prediction": 0.25
+      },
+      {
+        "id": 1,
+        "arrival": 5,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      },
+      {
+        "id": 2,
+        "arrival": 10,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      },
+      {
+        "id": 3,
+        "arrival": 15,
+        "size": 3,
+        "cheap_prediction": 3,
+        "expensive_prediction": 3
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "pattern": "during_expensive",
+    "c1": 0.05,
+    "c2": 0.2,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      },
+      {
+        "id": 1,
+        "arrival": 0.1,
+        "size": 0.25,
+        "cheap_prediction": 0.25,
+        "expensive_prediction": 0.25
+      },
+      {
+        "id": 2,
+        "arrival": 0.14,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      },
+      {
+        "id": 3,
+        "arrival": 0.19,
+        "size": 3,
+        "cheap_prediction": 3,
+        "expensive_prediction": 3
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "pattern": "during_expensive",
+    "c1": 0.2,
+    "c2": 0.5,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      },
+      {
+        "id": 1,
+        "arrival": 0.1,
+        "size": 0.25,
+        "cheap_prediction": 0.25,
+        "expensive_prediction": 0.25
+      },
+      {
+        "id": 2,
+        "arrival": 0.14,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      },
+      {
+        "id": 3,
+        "arrival": 0.19,
+        "size": 3,
+        "cheap_prediction": 3,
+        "expensive_prediction": 3
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "pattern": "during_long",
+    "c1": 0.05,
+    "c2": 0.2,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 3,
+        "cheap_prediction": 3,
+        "expensive_prediction": 3
+      },
+      {
+        "id": 1,
+        "arrival": 0.8,
+        "size": 0.25,
+        "cheap_prediction": 0.25,
+        "expensive_prediction": 0.25
+      },
+      {
+        "id": 2,
+        "arrival": 1.0,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      },
+      {
+        "id": 3,
+        "arrival": 1.2,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "pattern": "during_long",
+    "c1": 0.2,
+    "c2": 0.5,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 3,
+        "cheap_prediction": 3,
+        "expensive_prediction": 3
+      },
+      {
+        "id": 1,
+        "arrival": 0.8,
+        "size": 0.25,
+        "cheap_prediction": 0.25,
+        "expensive_prediction": 0.25
+      },
+      {
+        "id": 2,
+        "arrival": 1.0,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      },
+      {
+        "id": 3,
+        "arrival": 1.2,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "pattern": "short_burst",
+    "c1": 0.05,
+    "c2": 0.2,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 0.2,
+        "cheap_prediction": 0.2,
+        "expensive_prediction": 0.2
+      },
+      {
+        "id": 1,
+        "arrival": 0.08,
+        "size": 0.3,
+        "cheap_prediction": 0.3,
+        "expensive_prediction": 0.3
+      },
+      {
+        "id": 2,
+        "arrival": 0.16,
+        "size": 0.4,
+        "cheap_prediction": 0.4,
+        "expensive_prediction": 0.4
+      },
+      {
+        "id": 3,
+        "arrival": 0.24,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "pattern": "short_burst",
+    "c1": 0.2,
+    "c2": 0.5,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 0.2,
+        "cheap_prediction": 0.2,
+        "expensive_prediction": 0.2
+      },
+      {
+        "id": 1,
+        "arrival": 0.08,
+        "size": 0.3,
+        "cheap_prediction": 0.3,
+        "expensive_prediction": 0.3
+      },
+      {
+        "id": 2,
+        "arrival": 0.16,
+        "size": 0.4,
+        "cheap_prediction": 0.4,
+        "expensive_prediction": 0.4
+      },
+      {
+        "id": 3,
+        "arrival": 0.24,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "pattern": "long_burst",
+    "c1": 0.05,
+    "c2": 0.2,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      },
+      {
+        "id": 1,
+        "arrival": 0.08,
+        "size": 3,
+        "cheap_prediction": 3,
+        "expensive_prediction": 3
+      },
+      {
+        "id": 2,
+        "arrival": 0.16,
+        "size": 1.5,
+        "cheap_prediction": 1.5,
+        "expensive_prediction": 1.5
+      },
+      {
+        "id": 3,
+        "arrival": 0.24,
+        "size": 2.5,
+        "cheap_prediction": 2.5,
+        "expensive_prediction": 2.5
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "pattern": "long_burst",
+    "c1": 0.2,
+    "c2": 0.5,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      },
+      {
+        "id": 1,
+        "arrival": 0.08,
+        "size": 3,
+        "cheap_prediction": 3,
+        "expensive_prediction": 3
+      },
+      {
+        "id": 2,
+        "arrival": 0.16,
+        "size": 1.5,
+        "cheap_prediction": 1.5,
+        "expensive_prediction": 1.5
+      },
+      {
+        "id": 3,
+        "arrival": 0.24,
+        "size": 2.5,
+        "cheap_prediction": 2.5,
+        "expensive_prediction": 2.5
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "pattern": "mixed",
+    "c1": 0.05,
+    "c2": 0.2,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      },
+      {
+        "id": 1,
+        "arrival": 0.2,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      },
+      {
+        "id": 2,
+        "arrival": 0.7,
+        "size": 0.25,
+        "cheap_prediction": 0.25,
+        "expensive_prediction": 0.25
+      },
+      {
+        "id": 3,
+        "arrival": 1.1,
+        "size": 3,
+        "cheap_prediction": 3,
+        "expensive_prediction": 3
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "pattern": "mixed",
+    "c1": 0.2,
+    "c2": 0.5,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      },
+      {
+        "id": 1,
+        "arrival": 0.2,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      },
+      {
+        "id": 2,
+        "arrival": 0.7,
+        "size": 0.25,
+        "cheap_prediction": 0.25,
+        "expensive_prediction": 0.25
+      },
+      {
+        "id": 3,
+        "arrival": 1.1,
+        "size": 3,
+        "cheap_prediction": 3,
+        "expensive_prediction": 3
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "pattern": "spread",
+    "c1": 0.05,
+    "c2": 0.2,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      },
+      {
+        "id": 1,
+        "arrival": 1.1,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      },
+      {
+        "id": 2,
+        "arrival": 2.3,
+        "size": 3,
+        "cheap_prediction": 3,
+        "expensive_prediction": 3
+      },
+      {
+        "id": 3,
+        "arrival": 4.7,
+        "size": 0.25,
+        "cheap_prediction": 0.25,
+        "expensive_prediction": 0.25
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "pattern": "spread",
+    "c1": 0.2,
+    "c2": 0.5,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      },
+      {
+        "id": 1,
+        "arrival": 1.1,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      },
+      {
+        "id": 2,
+        "arrival": 2.3,
+        "size": 3,
+        "cheap_prediction": 3,
+        "expensive_prediction": 3
+      },
+      {
+        "id": 3,
+        "arrival": 4.7,
+        "size": 0.25,
+        "cheap_prediction": 0.25,
+        "expensive_prediction": 0.25
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "pattern": "boundary",
+    "c1": 0.05,
+    "c2": 0.2,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 0.999,
+        "cheap_prediction": 0.999,
+        "expensive_prediction": 0.999
+      },
+      {
+        "id": 1,
+        "arrival": 0.13,
+        "size": 1.001,
+        "cheap_prediction": 1.001,
+        "expensive_prediction": 1.001
+      },
+      {
+        "id": 2,
+        "arrival": 0.41,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      },
+      {
+        "id": 3,
+        "arrival": 0.83,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "pattern": "boundary",
+    "c1": 0.2,
+    "c2": 0.5,
+    "threshold": 1,
+    "jobs": [
+      {
+        "id": 0,
+        "arrival": 0,
+        "size": 0.999,
+        "cheap_prediction": 0.999,
+        "expensive_prediction": 0.999
+      },
+      {
+        "id": 1,
+        "arrival": 0.13,
+        "size": 1.001,
+        "cheap_prediction": 1.001,
+        "expensive_prediction": 1.001
+      },
+      {
+        "id": 2,
+        "arrival": 0.41,
+        "size": 0.5,
+        "cheap_prediction": 0.5,
+        "expensive_prediction": 0.5
+      },
+      {
+        "id": 3,
+        "arrival": 0.83,
+        "size": 2,
+        "cheap_prediction": 2,
+        "expensive_prediction": 2
+      }
+    ]
+  }
+]
