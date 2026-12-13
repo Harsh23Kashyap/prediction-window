@@ -1,0 +1,9 @@
+# Prediction Window
+
+An execution review desk for costly job-size predictions. Open on the first released-code/paper-semantics discrepancy, not a wall of methodology. Explain one useful decision: may a cheap prediction interrupt an expensive one?
+
+Visual direction: cobalt ink, white chalk and restrained saffron, with horizontal timelines as the primary graphic. A compact queue schematic shows four priority stages. Two clearly named timelines replay our paper-aligned reference and nonpreemptive-expensive control. Native completion timestamps appear as separately labelled dots/table entries; control execution intervals must never be labelled native observations merely because completion vectors match.
+
+Workflow: choose initial/fresh cohort and any of80fixtures; load a source-order discrepancy or agreement; move time with manual steps/finite playback; inspect job-specific cheap/expensive/service intervals; compare all native/reference/control completions; read selected original source events; export the entire selected case plus literal notes. A toggle makes the semantic change apparent, but no browser optimization or predictive model is implied. Details disclose the two initial adapter failures and corrected identities, missing real-data benchmarks and license scope.
+
+The site should make three distinctions visible: observed native completions, independent reference/control executions, and unavailable production/steady-state claims. Avoid a global pass/fail verdict for the paper. The scientific files are sealed; generate public projections without editing them. Verify source projections, all80fixture selections/meaningful controls, actual exports, recovery, phone/tablet, accessible labels and expanded audit. Publish GitHub/Pages and verify exact artifact/hosted bytes. No outreach.
