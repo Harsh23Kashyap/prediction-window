@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Prediction Window — Scheduling Evidence</title>
+    <meta
+      name="description"
+      content="Inspect the cost of an uninterrupted prediction: a finite SkipPredict conformance diagnostic with native completion records and independent reference timelines."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to trace inspector</a>
+    <header>
+      <a href="#" class="brand">Prediction<br /><b>Window.</b></a>
+      <nav aria-label="Main">
+        <a href="#desk">Trace inspector</a><a href="#study">The study</a
+        ><a href="https://github.com/Harsh23Kashyap/prediction-window"
+          >Code &amp; evidence ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="opening">
+        <p class="eyebrow">A COSTLY PREDICTION IS STILL WORK</p>
+        <h1>Who gets the<br />next slice of time?</h1>
+        <div class="lead">
+          <p>
+            A cheap prediction arrives while an expensive one is running. Can it
+            interrupt? That small scheduling choice changes when jobs finish.
+          </p>
+          <a href="#desk">Open an actual discrepancy ↓</a>
+        </div>
+        <div class="headline-result">
+          <strong>25 / 64</strong>
+          <p>
+            fresh finite traces differ between the released code and the
+            paper-aligned scheduler.<br /><span
+              >A nonpreemptive-expensive control matches the code on all
+              64.</span
+            >
+          </p>
+        </div>
+      </section>
+      <section id="desk" aria-labelledby="desk-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 / THE TRACE INSPECTOR</p>
+            <h2 id="desk-title">Follow the interruption.</h2>
+          </div>
+          <p>
+            Timeline bars replay our reference and control executions. Separate
+            dots mark observed native completions.
+          </p>
+        </div>
+        <p id="loading" role="status">Loading saved evidence…</p>
+        <button id="retry" hidden>Retry loading</button>
+        <div class="filters">
+          <label
+            >Trace cohort<select id="cohort" disabled>
+              <option>Initial</option>
+              <option selected>Fresh</option>
+            </select></label
+          ><label>Fixture<select id="fixture" disabled></select></label>
+          <div class="shortcuts">
+            <button id="difference" disabled>Next discrepancy</button
+            ><button id="agreement" disabled>Next agreement</button>
+          </div>
+        </div>
+        <div class="inspector">
+          <div class="trace-top">
+            <p id="fixture-label">Saved trace</p>
+            <p id="costs"></p>
+          </div>
+          <div
+            class="priority-strip"
+            role="group"
+            aria-label="Paper priority order"
+          >
+            <span>1 · short service</span><i aria-hidden="true">→</i
+            ><span>2 · cheap prediction</span><i aria-hidden="true">→</i
+            ><span>3 · expensive prediction</span><i aria-hidden="true">→</i
+            ><span>4 · long service</span>
+          </div>
+          <div
+            class="chart-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Execution timelines; scroll horizontally on narrow screens"
+          >
+            <svg
+              id="timeline"
+              viewBox="0 0 1000 340"
+              role="img"
+              aria-labelledby="timeline-title timeline-desc"
+            >
+              <title id="timeline-title">Scheduling execution timelines</title>
+              <desc id="timeline-desc">
+                Loading. Completion values and source events follow.
+              </desc>
+            </svg>
+          </div>
+          <p class="chart-hint">
+            On a narrow screen, scroll the timeline sideways. The table below
+            lists every completion.
+          </p>
+          <div class="legend">
+            <span><i class="cheap"></i>Cheap prediction</span
+            ><span><i class="expensive"></i>Expensive prediction</span
+            ><span><i class="service"></i>Job service</span
+            ><span>● Observed native completion</span>
+          </div>
+          <div class="time-controls">
+            <button id="previous" disabled>← Previous event</button
+            ><button id="play" disabled>Play once</button
+            ><button id="next" disabled>Next event →</button
+            ><label for="time"
+              >Inspect time <output id="clock" for="time">0.000</output></label
+            ><input
+              type="range"
+              id="time"
+              min="0"
+              max="1"
+              step="0.001"
+              value="0"
+              disabled
+            />
+          </div>
+          <p id="active" aria-live="polite">
+            Choose a fixture to inspect its execution.
+          </p>
+        </div>
+        <div class="finding">
+          <h3>What this trace shows</h3>
+          <p id="finding"></p>
+        </div>
+        <div
+          class="table-wrap"
+          tabindex="0"
+          role="region"
+          aria-label="Per-job completion comparison"
+        >
+          <table>
+            <caption id="completion-caption">
+              Per-job completion times · simulation units
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Job</th>
+                <th scope="col">Arrival</th>
+                <th scope="col">Native observed</th>
+                <th scope="col">Paper reference</th>
+                <th scope="col">Control</th>
+                <th scope="col">Native − reference</th>
+              </tr>
+            </thead>
+            <tbody id="completions"></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Inspect the original source events and input jobs</summary>
+          <p id="inputs"></p>
+          <div
+            class="event-list"
+            id="source-events"
+            tabindex="0"
+            role="region"
+            aria-label="Native scheduler event records"
+          ></div>
+        </details>
+        <div class="notes">
+          <label for="notes"
+            >Review notes <span>Saved in this browser</span></label
+          ><textarea
+            id="notes"
+            rows="3"
+            maxlength="4000"
+            placeholder="Which priority rule would you verify in a real scheduler?"
+          ></textarea>
+          <div>
+            <button id="export" disabled>Export selected evidence · JSON</button
+            ><button id="csv" disabled>Completion comparison · CSV</button
+            ><button id="clear">Clear notes</button
+            ><span id="note-status" role="status"></span>
+          </div>
+        </div>
+      </section>
+      <section id="study">
+        <p class="eyebrow">02 / THE EXECUTABLE CONTRACT</p>
+        <div class="study-layout">
+          <h2>Same work.<br />Different permission<br />to interrupt.</h2>
+          <div>
+            <details>
+              <summary>Research source and contribution</summary>
+              <p>
+                This independent diagnostic follows
+                <a
+                  href="https://proceedings.neurips.cc/paper_files/paper/2024/file/becd02b89259774da2ede23116a80648-Paper-Conference.pdf"
+                  >SkipPredict: When to Invest in Predictions for Scheduling</a
+                >
+                by Rana Shahout and Michael Mitzenmacher (NeurIPS 2024). The
+                full paper and relevant supplemental scheduler were reviewed.
+              </p>
+              <p>
+                The addition is an executable priority contract, fresh finite
+                validation traces and this evidence review tool. No new
+                scheduling algorithm or steady-state speedup is claimed. The
+                paper already proposes load-based prediction as future work.
+                <a
+                  href="https://github.com/Harsh23Kashyap/prediction-window/blob/main/FINDINGS.md"
+                  >Findings</a
+                >
+                ·
+                <a
+                  href="https://github.com/Harsh23Kashyap/prediction-window/blob/main/AUDIT_PROTOCOL.md"
+                  >Initial protocol</a
+                >
+                ·
+                <a
+                  href="https://github.com/Harsh23Kashyap/prediction-window/blob/main/HOLDOUT_PROTOCOL.md"
+                  >Fresh validation protocol</a
+                >
+              </p>
+            </details>
+            <details>
+              <summary>What was run and checked</summary>
+              <p>
+                The initial 16 fixtures contain four jobs each; 3 differ between
+                native and reference completions. The fresh 64 fixtures contain
+                six jobs each; 25 differ after the adapter correction. A control
+                that changes only expensive prediction to be nonpreemptible
+                matches native completion vectors on all 80 fixtures.
+              </p>
+              <p>
+                A separately written exact-millisecond scheduler agrees with all
+                448 paper-reference job completions. All fixture times lie on
+                that exact grid. Fresh runs reproduced the initial and corrected
+                validation result files byte for byte. Bars show independently
+                executed reference/control intervals; their agreement with
+                native completion timestamps does not make the control bars
+                native observations.
+              </p>
+            </details>
+            <details>
+              <summary>Failures, source access and limits</summary>
+              <p>
+                The first fresh run had two timestamp-lookup failures in our
+                adapter. They are preserved as adapter failures, not attributed
+                to the authors. The registered correction mapped timestamps to
+                integer-millisecond fixture identities without changing
+                workloads or source scheduling functions.
+              </p>
+              <p>
+                Only selected unchanged source functions were executed through
+                an adapter with deterministic input and event callbacks. The
+                default source depends on a missing real-data parser and
+                graphical backend. No explicit source license was supplied, so
+                the original code remains a local download rather than being
+                republished here.
+              </p>
+              <p>
+                These authored, perfect-prediction finite traces do not
+                reproduce the paper’s million-time-unit experiments, analytical
+                formulas or restricted real datasets. The diagnostic does not
+                establish general bug prevalence, production safety or a
+                refutation of the paper.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Harsh Kashyap · Research, implementation and review</p>
+      <p>80 finite fixtures · 448 job completions · no live workload</p>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
