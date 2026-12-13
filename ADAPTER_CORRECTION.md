@@ -1,0 +1,5 @@
+# Timestamp identity correction, before repeat
+
+First64-trace run is preserved at5bd6d6d with its unchanged runner and saved first results. Two fixtures(seed1,costpairs) failed inside our data_input callback with KeyError0.41000000000000003, not inside a native arithmetic/scheduling decision: SimPy's accumulated arrival timestamp differs from the decimal saved arrival by floating-point representation. These are adapter failures and must not be attributed to the authors.
+
+Create a new adapter version, preserving original source functions, input workloads and scheduler settings. Index fixture jobs by their exact integer-millisecond identity (round(arrival*1000)), assert all fixture IDs unique, and map native event timestamps back to that identity. Keep all first outputs. Run all64 again, without changing fixtures, costs, policy or native source. Report the corrected run separately. This change repairs input identity only; it does not alter priority rules or resolve native conformance differences by construction.
