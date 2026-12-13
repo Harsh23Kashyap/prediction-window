@@ -1,0 +1,5 @@
+# Fresh conformance traces — registered before execution
+
+After the initial16fixtures and explanatory control, run64previously unused hash-defined finite traces:32seeds crossed with the same two cost pairs. Each has six jobs, arrivals in integer milliseconds and service sizes chosen from(.2,.5,.8,1.2,2,3.5). Cheap and expensive predictions are perfect. The generator fixes all inputs without native/reference scoring.
+
+Run the unchanged native core through the same adapter, the paper-aligned reference and the already specified nonpreemptive-expensive control. Keep every exception, missing completion and disagreement. No new repair, parameter tuning or fixture filtering. Check paper-reference completion times against the separately written exact integer-tick oracle. Primary descriptive outputs are native/paper and native/control conformance counts, not mean-latency improvement, steady-state performance, stochastic uncertainty or general bug prevalence. The new inputs test the earlier explanation; no adaptive selection from outcomes.
