@@ -1,0 +1,39 @@
+{
+  "asset": "officialNeurIPS2024supplementZIP",
+  "acquisition": "sources/supplement-acquisition.json",
+  "fully_read": [
+    "readme.md"
+  ],
+  "partial": {
+    "mg1_serverCost.py": [
+      [
+        1,
+        535
+      ],
+      [
+        538,
+        645
+      ]
+    ],
+    "mg1_externalCosts.py": [
+      [
+        1,
+        120
+      ]
+    ]
+  },
+  "executed_unchanged_functions": [
+    "remaining_time",
+    "check_schedule",
+    "serve_job",
+    "serve_long_job"
+  ],
+  "source_file_sha256": "7adfc624b0738f64a1aee470733d10b08b32df8254d5a860e885d1fe7ff2ed8d",
+  "license": "NoexplicitlicensefileinZIP;rawsourceandGit/editorcacheexcludedfrompublicrepository",
+  "not_claimed": [
+    "fullrepositoryreading",
+    "realtracereproduction",
+    "steadystatepaperbenchmark",
+    "analyticalformulaverification"
+  ]
+}

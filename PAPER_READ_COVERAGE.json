@@ -25,5 +25,8 @@
   ],
   "complete_to_eof": true,
   "sha256": "34779209f0bfd69b8314ee274eb3be52ce94aa20f037ce1754cda1ee88a937e9",
-  "rendered_figures_inspection_pending": true
+  "rendered_figures_inspection_pending": false,
+  "rendered_figures_inspected": [
+    "AppendixFigure7 onpage13 (two-stagepredictionflow)"
+  ]
 }
