@@ -8,6 +8,10 @@
       name="description"
       content="Inspect the cost of an uninterrupted prediction: a finite SkipPredict conformance diagnostic with native completion records and independent reference timelines."
     />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2317338b%27/%3E%3Cpath d=%27M5 9h14v5H5zm8 9h14v5H13z%27 fill=%27%23f5f6f2%27/%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -43,7 +47,7 @@
           </p>
         </div>
       </section>
-      <section id="desk" aria-labelledby="desk-title">
+      <section id="desk" tabindex="-1" aria-labelledby="desk-title">
         <div class="section-head">
           <div>
             <p class="eyebrow">01 / THE TRACE INSPECTOR</p>
@@ -68,110 +72,154 @@
             ><button id="agreement" disabled>Next agreement</button>
           </div>
         </div>
-        <div class="inspector">
-          <div class="trace-top">
-            <p id="fixture-label">Saved trace</p>
-            <p id="costs"></p>
-          </div>
-          <div
-            class="priority-strip"
-            role="group"
-            aria-label="Paper priority order"
-          >
-            <span>1 · short service</span><i aria-hidden="true">→</i
-            ><span>2 · cheap prediction</span><i aria-hidden="true">→</i
-            ><span>3 · expensive prediction</span><i aria-hidden="true">→</i
-            ><span>4 · long service</span>
-          </div>
-          <div
-            class="chart-scroll"
-            tabindex="0"
-            role="region"
-            aria-label="Execution timelines; scroll horizontally on narrow screens"
-          >
-            <svg
-              id="timeline"
-              viewBox="0 0 1000 340"
-              role="img"
-              aria-labelledby="timeline-title timeline-desc"
+        <div id="saved-review" hidden>
+          <div class="inspector">
+            <div class="trace-top">
+              <p id="fixture-label" tabindex="-1">Saved trace</p>
+              <p id="costs"></p>
+            </div>
+            <div
+              class="priority-strip"
+              role="group"
+              aria-label="Paper priority order"
             >
-              <title id="timeline-title">Scheduling execution timelines</title>
-              <desc id="timeline-desc">
-                Loading. Completion values and source events follow.
-              </desc>
-            </svg>
+              <span>1 · short service</span><i aria-hidden="true">→</i
+              ><span>2 · cheap prediction</span><i aria-hidden="true">→</i
+              ><span>3 · expensive prediction</span><i aria-hidden="true">→</i
+              ><span>4 · long service</span>
+            </div>
+            <div
+              class="chart-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Execution timelines; scroll horizontally on narrow screens"
+            >
+              <svg
+                id="timeline"
+                viewBox="0 0 1000 340"
+                role="img"
+                aria-labelledby="timeline-title timeline-desc"
+              >
+                <title id="timeline-title">
+                  Scheduling execution timelines
+                </title>
+                <desc id="timeline-desc">
+                  Loading. Completion values and source events follow.
+                </desc>
+              </svg>
+            </div>
+            <p class="chart-hint">
+              On a narrow screen, scroll the timeline sideways. The table below
+              lists every completion.
+            </p>
+            <div class="legend">
+              <span><i class="cheap"></i>Cheap prediction</span
+              ><span><i class="expensive"></i>Expensive prediction</span
+              ><span><i class="service"></i>Job service</span
+              ><span>● Observed native completion</span>
+            </div>
+            <div class="time-controls">
+              <button id="previous" disabled>← Previous event</button
+              ><button id="play" disabled>Play once</button
+              ><button id="next" disabled>Next event →</button
+              ><label>Jump to event<select id="event" disabled></select></label
+              ><label for="time"
+                >Inspect time
+                <output id="clock" for="time">0.000</output></label
+              ><input
+                type="range"
+                id="time"
+                min="0"
+                max="1"
+                step="0.001"
+                value="0"
+                disabled
+              />
+            </div>
+            <p id="active" aria-live="polite">
+              Choose a fixture to inspect its execution.
+            </p>
           </div>
-          <p class="chart-hint">
-            On a narrow screen, scroll the timeline sideways. The table below
-            lists every completion.
-          </p>
-          <div class="legend">
-            <span><i class="cheap"></i>Cheap prediction</span
-            ><span><i class="expensive"></i>Expensive prediction</span
-            ><span><i class="service"></i>Job service</span
-            ><span>● Observed native completion</span>
+          <div class="finding">
+            <h3>What this trace shows</h3>
+            <p id="finding"></p>
           </div>
-          <div class="time-controls">
-            <button id="previous" disabled>← Previous event</button
-            ><button id="play" disabled>Play once</button
-            ><button id="next" disabled>Next event →</button
-            ><label for="time"
-              >Inspect time <output id="clock" for="time">0.000</output></label
-            ><input
-              type="range"
-              id="time"
-              min="0"
-              max="1"
-              step="0.001"
-              value="0"
-              disabled
-            />
-          </div>
-          <p id="active" aria-live="polite">
-            Choose a fixture to inspect its execution.
-          </p>
-        </div>
-        <div class="finding">
-          <h3>What this trace shows</h3>
-          <p id="finding"></p>
-        </div>
-        <div
-          class="table-wrap"
-          tabindex="0"
-          role="region"
-          aria-label="Per-job completion comparison"
-        >
-          <table>
-            <caption id="completion-caption">
-              Per-job completion times · simulation units
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Job</th>
-                <th scope="col">Arrival</th>
-                <th scope="col">Native observed</th>
-                <th scope="col">Paper reference</th>
-                <th scope="col">Control</th>
-                <th scope="col">Native − reference</th>
-              </tr>
-            </thead>
-            <tbody id="completions"></tbody>
-          </table>
-        </div>
-        <details>
-          <summary>Inspect the original source events and input jobs</summary>
-          <p id="inputs"></p>
           <div
-            class="event-list"
-            id="source-events"
+            class="table-wrap"
             tabindex="0"
             role="region"
-            aria-label="Native scheduler event records"
-          ></div>
-        </details>
+            aria-label="Per-job completion comparison"
+          >
+            <table>
+              <caption id="completion-caption">
+                Per-job completion times · simulation units · jobs numbered from
+                one
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Job</th>
+                  <th scope="col">Arrival</th>
+                  <th scope="col">Native observed</th>
+                  <th scope="col">Paper reference</th>
+                  <th scope="col">Control</th>
+                  <th scope="col">Native − reference</th>
+                </tr>
+              </thead>
+              <tbody id="completions"></tbody>
+            </table>
+          </div>
+          <details>
+            <summary>Inspect the original source events and input jobs</summary>
+            <p id="inputs"></p>
+            <div
+              class="event-list"
+              id="source-events"
+              tabindex="0"
+              role="region"
+              aria-label="Native scheduler event records"
+            ></div>
+          </details>
+          <details>
+            <summary>Every reference and control interval</summary>
+            <p>
+              These intervals come from our two executions. They are not
+              observed native service intervals. Narrow bars may occupy less
+              than one screen pixel; the values below preserve their exact
+              duration.
+            </p>
+            <div
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Reference and control execution intervals"
+            >
+              <table>
+                <caption>
+                  Saved intervals · simulation time units · jobs numbered from
+                  one
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Execution</th>
+                    <th scope="col">Job</th>
+                    <th scope="col">Phase</th>
+                    <th scope="col">Start</th>
+                    <th scope="col">End</th>
+                  </tr>
+                </thead>
+                <tbody id="interval-rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        <p class="export-hint">
+          Tables and timeline labels number jobs from one. CSV job fields keep
+          the zero-based fixture IDs.
+        </p>
         <div class="notes">
           <label for="notes"
-            >Review notes <span>Saved in this browser</span></label
+            >Review notes
+            <span>Shared across fixtures in this browser</span></label
           ><textarea
             id="notes"
             rows="3"
@@ -181,7 +229,10 @@
           <div>
             <button id="export" disabled>Export selected evidence · JSON</button
             ><button id="csv" disabled>Completion comparison · CSV</button
+            ><button id="interval-csv" disabled>
+              Reference/control intervals · CSV</button
             ><button id="clear">Clear notes</button
+            ><button id="undo" disabled>Undo clear</button
             ><span id="note-status" role="status"></span>
           </div>
         </div>

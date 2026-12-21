@@ -106,7 +106,7 @@ summary:focus-visible,
   padding: 55px 0 10px;
 }
 .eyebrow {
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.16em;
   font-weight: bold;
   margin: 0 0 18px;
@@ -189,7 +189,7 @@ h2 {
   margin: 20px 0;
 }
 .filters label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: bold;
 }
 select {
@@ -208,7 +208,7 @@ select {
   align-items: end;
 }
 .shortcuts button {
-  font-size: 12px;
+  font-size: 13px;
   flex: 1;
 }
 .inspector {
@@ -231,7 +231,7 @@ select {
   align-items: center;
   gap: 10px;
   margin: 20px 0;
-  font-size: 12px;
+  font-size: 13px;
 }
 .priority-strip span {
   border-bottom: 2px solid var(--rule);
@@ -246,7 +246,7 @@ select {
 .chart-scroll svg {
   display: block;
   width: 100%;
-  min-width: 900px;
+  min-width: 860px;
   height: auto;
 }
 svg text {
@@ -258,7 +258,7 @@ svg text {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 25px;
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 10px;
 }
 .legend span {
@@ -288,7 +288,7 @@ svg text {
   margin-top: 25px;
 }
 .time-controls button {
-  font-size: 12px;
+  font-size: 13px;
 }
 .time-controls label {
   font-size: 13px;
@@ -370,7 +370,7 @@ details p {
   background: #e7eaf1;
   padding: 12px;
   font-family: monospace;
-  font-size: 12px;
+  font-size: 13px;
 }
 .event-list p {
   font: inherit;
@@ -386,7 +386,7 @@ details p {
   font-weight: bold;
 }
 .notes label span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: normal;
   margin-left: 12px;
@@ -408,10 +408,10 @@ textarea {
   align-items: center;
 }
 .notes button {
-  font-size: 12px;
+  font-size: 13px;
 }
 #note-status {
-  font-size: 12px;
+  font-size: 13px;
 }
 #study {
   padding: 65px 0;
@@ -428,7 +428,7 @@ footer {
   border-top: 1px solid var(--rule);
   padding-top: 20px;
   padding-bottom: 25px;
-  font-size: 12px;
+  font-size: 13px;
 }
 @media (max-width: 750px) {
   header {
@@ -436,7 +436,7 @@ footer {
   }
   nav {
     gap: 16px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .opening {
     padding-top: 35px;
@@ -472,7 +472,7 @@ footer {
     padding: 15px;
   }
   .priority-strip {
-    font-size: 11px;
+    font-size: 13px;
   }
   .time-controls label {
     margin-left: 0;
@@ -506,7 +506,27 @@ footer {
 }
 
 .chart-hint {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin: 5px 0 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+#timeline text {
+  font-size: 14px;
+}
+.time-controls select {
+  width: min(100%, 270px);
+}
+.table-wrap {
+  max-height: 420px;
+}
+#desk:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 5px;
+}
+.filters > label {
+  min-width: 0;
 }
